@@ -80,7 +80,7 @@ must be registered somehow — both mechanisms are **off by default** in plain f
 | Flag | Use when |
 | --- | --- |
 | `--enable-client-id-metadata-document` | Preferred (MCP spec 2025-11-25). Client ID is an HTTPS URL to a JSON document |
-| `--enable-dynamic-client-registration` | Client only supports RFC 7591 DCR. Older Claude Code (2.1.226) refused a server without `registration_endpoint`; 2.1.332 accepts a CIMD-only server (`claude mcp list` → *Needs authentication*). Add DCR if your host reports *does not support dynamic client registration* |
+| `--enable-dynamic-client-registration` | Client only supports RFC 7591 DCR. Older Claude Code (2.1.226) refused a server without `registration_endpoint`. Claude Code 2.1.333 signs in with CIMD alone (`--enable-client-id-metadata-document`, verified end to end); its *does not support dynamic client registration* message means neither option is on |
 | `--client-id-metadata-allowed-domains` | Optional allow-list of hosts that may serve CIMD documents |
 
 ```bash
