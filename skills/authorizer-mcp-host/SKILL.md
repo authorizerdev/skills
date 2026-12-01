@@ -14,7 +14,7 @@ Authorizer serves a read-only MCP tool surface over streamable HTTP at `POST <ur
 | `check_permissions` | yes | Batch `(relation, object)` checks (FGA) |
 | `list_permissions` | yes | Objects/relations the caller can access |
 
-The old stdio `authorizer mcp` subcommand was removed in 2.5.0; use `--mcp-enabled` and `<url>/mcp`.
+MCP is served only by the Authorizer server itself, at `<url>/mcp` with `--mcp-enabled`. There is no separate MCP binary, process or subcommand to run.
 
 ## 1. Enable it on the server
 
@@ -80,7 +80,7 @@ must be registered somehow — both mechanisms are **off by default** in plain f
 | Flag | Use when |
 | --- | --- |
 | `--enable-client-id-metadata-document` | Preferred (MCP spec 2025-11-25). Client ID is an HTTPS URL to a JSON document |
-| `--enable-dynamic-client-registration` | Client only supports RFC 7591 DCR. Older Claude Code (2.1.226) refused a server without `registration_endpoint`; 2.1.332 accepts a CIMD-only server (`claude mcp list` → *Needs authentication*). Add DCR if your host reports *does not support dynamic client registration* |
+| `--enable-dynamic-client-registration` | Client only supports RFC 7591 DCR. Older Claude Code (2.1.226) refused a server without `registration_endpoint`. Claude Code 2.1.333 signs in with CIMD alone (`--enable-client-id-metadata-document`, verified end to end); its *does not support dynamic client registration* message means neither option is on |
 | `--client-id-metadata-allowed-domains` | Optional allow-list of hosts that may serve CIMD documents |
 
 ```bash
