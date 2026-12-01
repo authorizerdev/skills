@@ -14,7 +14,7 @@ Authorizer serves a read-only MCP tool surface over streamable HTTP at `POST <ur
 | `check_permissions` | yes | Batch `(relation, object)` checks (FGA) |
 | `list_permissions` | yes | Objects/relations the caller can access |
 
-The old stdio `authorizer mcp` subcommand is deprecated (removed in 2.5.0) — don't use it.
+The old stdio `authorizer mcp` subcommand was removed in 2.5.0; use `--mcp-enabled` and `<url>/mcp`.
 
 ## 1. Enable it on the server
 
