@@ -84,7 +84,7 @@ func requireAuth(next http.Handler) http.Handler {
 ## Python (authorizer-py)
 
 ```bash
-pip install --pre authorizer-py   # 0.3.0 pre-release is needed for server 2.4.0+
+pip install "authorizer-py>=0.5.0"
 ```
 
 ```python
