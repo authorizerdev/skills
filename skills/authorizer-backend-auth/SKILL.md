@@ -88,14 +88,17 @@ pip install "authorizer-py>=0.5.0"
 ```
 
 ```python
-from authorizer import AuthorizerClient, ValidateJWTTokenRequest, TokenType
+from authorizer import AuthorizerClient, AuthorizerError, ValidateJWTTokenRequest, TokenType
 
 client = AuthorizerClient(client_id=CLIENT_ID, authorizer_url=AUTHORIZER_URL)  # no trailing slash
 
 def is_valid(bearer: str) -> bool:
-    res = client.validate_jwt_token(ValidateJWTTokenRequest(
-        token=bearer, token_type=TokenType.ACCESS_TOKEN,
-    ))
+    try:
+        res = client.validate_jwt_token(ValidateJWTTokenRequest(
+            token=bearer, token_type=TokenType.ACCESS_TOKEN,
+        ))
+    except AuthorizerError:  # bad token, or server unreachable: fail closed
+        return False
     return res.is_valid   # res.claims has the decoded claims
 ```
 
